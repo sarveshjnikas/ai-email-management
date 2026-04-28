@@ -59,11 +59,7 @@ def gmail_pubsub_handler(request):
         # --------- BODY (NEW) ----------
         body = extract_body(message)
 
-        # --------- FULL TEXT ----------
         text = f"{subject} {snippet} {body}"
-
-        # avoid huge logs
-        print("EMAIL:", text[:200])
 
         # --------- CLASSIFY ----------
         category = classify_email(text)
