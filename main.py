@@ -68,7 +68,7 @@ def gmail_pubsub_handler(request):
 
         # --------- APPLY LABEL ----------
         if category:
-            label_name = f"Jobs/{category}"
+            label_name = "Masters" if category == "Masters" else f"Jobs/{category}"
 
             if label_name in label_map:
                 apply_label(service, msg_id, label_map[label_name])

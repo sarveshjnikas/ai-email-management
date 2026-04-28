@@ -5,12 +5,14 @@ from openai import OpenAI
 _client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
 _PROMPT_PREFIX = (
-    'Return JSON only: {"category":"Rejected|Applied|Interview|Screening|Info|None"}\n'
+    'Return JSON only: {"category":"Rejected|Applied|Interview|Screening|Info|Masters|None"}\n'
     "Info = job board alerts/newsletters/recommendations/digests; not an application status.\n"
+    "Masters = masters programs / grad school / university admissions / application / offers / deadlines.\n"
     "Text:\n"
 )
 
-_ALLOWED = {"Rejected", "Applied", "Interview", "Screening", "Info"}
+
+_ALLOWED = {"Rejected", "Applied", "Interview", "Screening", "Info", "Masters"}
 
 
 def classify_email(text: str):
