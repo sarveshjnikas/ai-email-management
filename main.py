@@ -68,6 +68,7 @@ def gmail_pubsub_handler(request):
         # --------- CLASSIFY ----------
         category = classify_email(text)
         print("CATEGORY:", category)
+        print("version:")
 
         # --------- APPLY LABEL ----------
         if category:
