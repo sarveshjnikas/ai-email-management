@@ -1,58 +1,37 @@
-import re
+import os
+import json
+from openai import OpenAI
+
+_client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+_PROMPT_PREFIX = (
+    'Return JSON only: {"category":"Rejected|Applied|Interview|Screening|Info|None"}\n'
+    "Info = job board alerts/newsletters/recommendations/digests; not an application status.\n"
+    "Text:\n"
+)
+
+_ALLOWED = {"Rejected", "Applied", "Interview", "Screening", "Info"}
 
 
-def normalize(text):
-    text = text.lower()
-    text = re.sub(r'[^a-z\s]', ' ', text)   # remove numbers, punctuation, html junk
-    text = re.sub(r'\s+', ' ', text)        # normalize spaces
-    return text.strip()
+def classify_email(text: str):
+    text = (text or "").strip()
+    if not text:
+        return None
 
+    resp = _client.chat.completions.create(
+        model=os.environ.get("OPENAI_MODEL", "gpt-4.1-mini"),
+        messages=[{"role": "user", "content": _PROMPT_PREFIX + text[:2000]}],
+        response_format={"type": "json_object"},
+        temperature=0,
+    )
 
-def classify_email(text):
-    text = normalize(text)
+    content = resp.choices[0].message.content or "{}"
+    try:
+        data = json.loads(content)
+    except json.JSONDecodeError:
+        return None
 
-    # ❌ REJECTED (highest priority)
-    if any(x in text for x in [
-        "regret to inform",
-        "not moving forward",
-        "unfortunately",
-        "not selected",
-        "chosen to not move forward",
-        "we will not be proceeding"
-    ]):
-        return "Rejected"
-
-    # ✅ APPLIED (move before interview)
-    if (
-        ("application" in text and "submitted" in text) or
-        ("application" in text and "received" in text) or
-        ("application submitted" in text) or
-        ("thank you for applying" in text) or
-        ("you applied" in text)
-    ):
-        return "Applied"
-
-    # 🎯 INTERVIEW (removed "schedule")
-    if any(x in text for x in [
-        "interview",
-        "next round",
-        "availability",
-        "meet with",
-        "technical round",
-        "final round"
-    ]):
-        return "Interview"
-
-    # 📞 SCREENING
-    if any(x in text for x in [
-        "recruiter",
-        "intro call",
-        "initial call",
-        "quick chat",
-        "screening call",
-        "questionnaire",
-        "you have a new message from"
-    ]):
-        return "Screening"
-
+    category = data.get("category", "None")
+    if category in _ALLOWED:
+        return category
     return None
