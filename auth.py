@@ -1,3 +1,4 @@
+import os
 import json
 from google.cloud import secretmanager
 from google.oauth2.credentials import Credentials
@@ -6,7 +7,11 @@ from google.oauth2.credentials import Credentials
 def get_credentials():
     client = secretmanager.SecretManagerServiceClient()
 
-    name = "projects/my-project-1578834935354/secrets/gmail-token/versions/latest"
+    project_id = os.environ["GCP_PROJECT_ID"]
+    secret_id = os.environ.get("GMAIL_TOKEN_SECRET_ID", "gmail-token")
+    version = os.environ.get("GMAIL_TOKEN_SECRET_VERSION", "latest")
+    name = f"projects/{project_id}/secrets/{secret_id}/versions/{version}"
+
 
     response = client.access_secret_version(name=name)
     secret = response.payload.data.decode("UTF-8")
