@@ -24,6 +24,21 @@ def _classify_email_rules(text: str):
     text = _normalize(text)
     if not text:
         return None
+    
+        # ✅ APPLIED
+    if any(
+        x in text
+        for x in [
+            "application submitted",
+            "application received",
+            "thank you for applying",
+            "thanks for applying",
+            "we received your application",
+            "we have received your application",
+            "your application has been submitted",
+        ]
+    ) or (("application" in text) and ("submitted" in text or "received" in text)):
+        return "Applied"
 
     # ❌ REJECTED (highest priority)
     if any(
@@ -72,20 +87,7 @@ def _classify_email_rules(text: str):
     ):
         return "Screening"
 
-    # ✅ APPLIED
-    if any(
-        x in text
-        for x in [
-            "application submitted",
-            "application received",
-            "thank you for applying",
-            "thanks for applying",
-            "we received your application",
-            "we have received your application",
-            "your application has been submitted",
-        ]
-    ) or (("application" in text) and ("submitted" in text or "received" in text)):
-        return "Applied"
+
 
     # 🎓 MASTERS / GRAD SCHOOL
     if any(
