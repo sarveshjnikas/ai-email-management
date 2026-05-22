@@ -1,13 +1,22 @@
-Problem is simple: While I am looking for a job, the count of emails cluttering my inbox are just toooo many.
+# Gmail Job Application Tracker
 
-What this sytem does, in simplemost words, without any technical jargon is this:
-Email comes --> Ask if job related --> yes, move to appropriate folder (Applied, Screening, Interview, Info etc)  
+**Problem:** While job hunting, the sheer volume of emails cluttering your inbox gets overwhelming fast.
 
-Two Methods: 
-    1. Initially I thought of using AI for classification, so that is one method (great classification, but pay money for llm api)
-    2. But turns out most email can be classified with decent accuracy with some simple hardcoded logic (not so great classification but no money spend on llm api, yay!) 
+**What it does, in plain English:**
 
-I think one can adapt this for other email classification workflows. 
-The setup on google cloud was a fair pain in the bottom. I will add instructions for that setup later. 
+```
+Email arrives → Is it job-related? → Yes → Move to the right folder
+                                             (Applied / Screening / Interview / Info / ...)
+```
 
-Also, yes, vibe coding used here. But who cares if your inbox looks pretty pretty.
+**Two classification approaches:**
+
+| | Method | Accuracy | Cost |
+|---|--------|----------|------|
+| 1 | AI-based classification | ⭐ Great | 💸 Pays for LLM API |
+| 2 | Hardcoded rule-based logic | 👍 Decent | 🆓 Free |
+
+**Notes:**
+- This can be adapted for other email classification workflows beyond job hunting.
+- Google Cloud setup is a fair pain in the bottom — instructions coming later.
+- Yes, vibe coding was used here. But who cares if your inbox looks pretty pretty prettyyyy. ✨
