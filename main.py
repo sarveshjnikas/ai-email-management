@@ -27,7 +27,7 @@ def gmail_pubsub_handler(request):
     data = base64.b64decode(pubsub_message["data"]).decode("utf-8")
     message_data = json.loads(data)
 
-    print("HISTORY ID:", message_data.get("historyId"))
+    # print("HISTORY ID:", message_data.get("historyId"))
 
     # setup Gmail service
     creds = get_credentials()
@@ -63,8 +63,8 @@ def gmail_pubsub_handler(request):
 
         # --------- CLASSIFY ----------
         category = classify_email(text)
-        print("CATEGORY:", category)
-        print("version:1")
+        # print("CATEGORY:", category)
+        # print("version:1")
 
         # --------- APPLY LABEL ----------
         if category:
@@ -72,7 +72,7 @@ def gmail_pubsub_handler(request):
 
             if label_name in label_map:
                 apply_label(service, msg_id, label_map[label_name])
-                print("LABEL APPLIED:", label_name)
+                # print("LABEL APPLIED:", label_name)
 
     return ("OK", 200)
 

@@ -8,5 +8,6 @@ Two Methods:
     2. But turns out most email can be classified with decent accuracy with some simple hardcoded logic (not so great classification but no money spend on llm api, yay!) 
 
 I think one can adapt this for other email classification workflows. 
+The setup on google cloud was a fair pain in the bottom. I will add instructions for that setup later. 
 
-The setup on google cloud was a fair pain in the bottom. I will add instructions for that setup later.  
+Also, yes, vibe coding used here. But who cares if your inbox looks pretty pretty.
